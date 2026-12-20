@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伴行個案通 CaseCompass HK</title>
+<meta name="description" content="NGO／社福個案跟進平台：本機優先、化名紀錄、探訪排程、待辦、資助與轉介追蹤。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f5e5c">
+<style>
+:root{--bg:#f4f7f5;--surface:#fff;--ink:#17302e;--muted:#5a6f6c;--brand:#0f5e5c;--brand2:#e8873a;--line:#d8e2de;--ok:#177245;--warn:#b25b00;--bad:#b3261e;--radius:18px;--fs:17px;--pad:22px}
+*{box-sizing:border-box}html{font-size:var(--fs)}body{margin:0;font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body.font-s{--fs:15px}body.font-l{--fs:20px}body.general{--fs:19px}body.general.font-l{--fs:22px}body.general.font-s{--fs:17px}
+body.contrast{--bg:#fff;--surface:#fff;--ink:#000;--muted:#222;--brand:#003d3b;--brand2:#8a3c00;--line:#000}
+body.reduce-motion *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:4px solid var(--brand2);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
+header{background:var(--brand);color:#fff;padding:20px clamp(16px,4vw,44px)}
+header .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;max-width:1240px;margin:auto}
+.brand{display:flex;gap:14px;align-items:center}.brand img{width:54px;height:54px;background:#fff;border-radius:14px;padding:5px}
+h1{font-size:1.45rem;margin:0}.tagline{opacity:.92;margin:2px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--brand);background:var(--brand);color:#fff;border-radius:12px;padding:10px 18px;min-height:48px;font-weight:600}
+body.general button{min-height:60px;padding:14px 22px;font-size:1.05rem}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button.light{background:#fff;color:var(--brand);border-color:#fff}
+button.secondary{background:var(--surface);color:var(--brand)}
+button.danger{background:var(--surface);color:var(--bad);border-color:var(--bad)}
+button.small{min-height:42px;padding:6px 12px}
+select,input,textarea{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%}
+label{font-weight:600;display:block;margin-bottom:6px}.hint{color:var(--muted);font-size:.92rem}
+nav{background:var(--surface);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:20}
+nav .row{max-width:1240px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;padding:12px clamp(16px,4vw,44px)}
+nav button{background:transparent;color:var(--ink);border-color:transparent}
+nav button[aria-current="page"]{background:var(--brand);color:#fff}
+main{max-width:1240px;margin:auto;padding:28px clamp(16px,4vw,44px) 70px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:var(--pad);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.stat{font-size:2.2rem;font-weight:800;color:var(--brand);line-height:1.15}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid var(--line);font-size:.88rem;font-weight:700}
+.badge.high{color:var(--bad);border-color:var(--bad)}.badge.medium{color:var(--warn);border-color:var(--warn)}.badge.low{color:var(--ok);border-color:var(--ok)}
+.item{border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.item h3{margin:0 0 6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+form .grid2{gap:16px}.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.banner{border:3px solid var(--brand2);background:var(--surface);border-radius:var(--radius);padding:18px 22px;margin-bottom:22px}
+.lock{max-width:520px;margin:60px auto}
+.hidden{display:none!important}.overdue{color:var(--bad);font-weight:800}.soon{color:var(--warn);font-weight:800}
+footer{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px) 40px;color:var(--muted)}
+@media(max-width:640px){.grid,.grid2{grid-template-columns:1fr}nav .row{padding:10px 12px}main{padding:18px 14px 60px}button{flex:1 1 auto}}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:#fff}main{padding:0}.card{border:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">跳到主要內容</a>
+<header><div class="row">
+<div class="brand"><img src="icon.svg" alt=""><div><h1 data-i18n="appName">伴行個案通 CaseCompass HK</h1><p class="tagline" data-i18n="tagline">陪住行，唔漏跟進 · 個案資料只存呢部裝置</p></div></div>
+<div class="toolbar no-print">
+<label class="hidden" for="langSel">Language</label>
+<select id="langSel" style="width:auto" aria-label="Language / 語言">
+<option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option></select>
+<button id="modeBtn" class="light" type="button"></button>
+<button id="lockBtn" class="ghost" type="button" data-i18n="lock">上鎖</button>
+</div></div></header>
+<nav class="no-print" aria-label="Main"><div class="row" id="navRow"></div></nav>
+<main id="main" tabindex="-1">
+<div id="updateBanner" class="banner hidden" role="status"></div>
+<div id="lockScreen" class="card lock hidden">
+<h2 data-i18n="locked">已上鎖</h2><p data-i18n="lockedHint">請輸入 PIN 解鎖。資料只存本機，唔會上傳。</p>
+<label for="pinInput">PIN</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password">
+<p id="pinErr" class="overdue" role="alert"></p>
+<div class="actions"><button id="unlockBtn" type="button" data-i18n="unlock">解鎖</button></div>
+</div>
+<div id="app"></div>
+</main>
+<footer><p><span data-i18n="privacyFoot">私隱：個案資料只存裝置 localStorage，零上傳、零追蹤、永不賣廣告。請用化名，唔好輸入身份證號碼等敏感資料。</span> · v<span id="verFoot">1.0.0</span></p></footer>
+
+<script>
+"use strict";
+const APP_VERSION="1.0.0";
+const I18N={
+"zh-Hant":{appName:"伴行個案通 CaseCompass HK",tagline:"陪住行，唔漏跟進 · 個案資料只存呢部裝置",skip:"跳到主要內容",lock:"上鎖",unlock:"解鎖",locked:"已上鎖",lockedHint:"請輸入 PIN 解鎖。資料只存本機，唔會上傳。",privacyFoot:"私隱：個案資料只存裝置 localStorage，零上傳、零追蹤、永不賣廣告。請用化名，唔好輸入身份證號碼等敏感資料。",general:"一般模式",advanced:"進階模式",dashboard:"今日總覽",cases:"個案",visits:"探訪排程",todos:"跟進待辦",funding:"資助申請",referrals:"轉介",reports:"報表",ai:"AI 分析",settings:"設定",welcome:"今日要跟進乜？",welcomeHint:"先睇逾期同即將到期，再逐個處理。",activeCases:"跟進中個案",overdueTodos:"逾期待辦",visitsWeek:"未來 7 日探訪",fundingDue:"7 日內資助期限",highRisk:"高需要個案",waitingReferral:"等候轉介",addCase:"新增個案（化名）",alias:"化名／代號",aliasHint:"例如：阿珍（化名）、C-001。唔好填真名或身份證號碼。",category:"服務類別",district:"地區",risk:"需要程度",status:"狀態",worker:"負責同工",opened:"開案日期",needs:"主要需要（逗號分隔）",notes:"備註",save:"儲存",cancel:"取消",edit:"編輯",del:"刪除",search:"搜尋化名／代號／需要",all:"全部",active:"跟進中",waiting:"等候中",closed:"已結案",low:"低",medium:"中",high:"高",elderly:"長者",family:"家庭",youth:"青少年",rehab:"復康／SEN",mental:"精神健康",housing:"住屋",other:"其他",noData:"暫時未有紀錄。",addVisit:"新增探訪",date:"日期",time:"時間",type:"類型",place:"地點",visitTypeHome:"家訪",visitTypeCentre:"中心面談",visitTypePhone:"電話跟進",visitTypeHospital:"醫院／院舍",scheduled:"已排程",done:"已完成",missed:"未出席",markDone:"標記完成",addTodo:"新增待辦",title:"事項",due:"到期日",priority:"優先次序",overdue:"逾期",today:"今日到期",addFunding:"新增資助申請",program:"資助計劃",amount:"金額（HK$）",stage:"階段",deadline:"期限",draft:"草擬",submitted:"已遞交",review:"審批中",approved:"已批核",rejected:"不獲批",paid:"已發放",addReferral:"新增轉介",toOrg:"轉介機構／服務",reason:"轉介原因",sent:"已送出",accepted:"已接納",declined:"未能接納",completed:"已完成",reportsTitle:"報表生成",reportsHint:"報表只喺本機生成。匯出前請確認已用化名。",exportCases:"匯出個案 CSV",exportVisits:"匯出探訪 CSV",exportFunding:"匯出資助 CSV",printReport:"列印報表",byCategory:"按類別",byStatus:"按狀態",byDistrict:"按地區",count:"數量",aiTitle:"AI 分析（可選）",aiHint:"無 Key 都可用本機規則分析。最多 5 個自帶 Agent，本地／免費優先，Key 只存裝置、匯出剔除。",localAnalysis:"本機規則分析",runLocal:"執行本機分析",agentSlots:"自帶 AI Agent（最多 5 個）",provider:"供應商／類型",endpoint:"Endpoint（OpenAI 相容）",model:"模型",apiKey:"API Key（只存裝置）",anonPreview:"送出前匿名預覽（只有總數，冇化名冇備註）",confirmSend:"我確認只送出上面匿名總數，費用自付",sendAI:"送去所選 Agent 分析",aiResult:"分析結果",settingsTitle:"設定與私隱",role:"角色",roleAdmin:"管理員",roleSupervisor:"督導",roleWorker:"前線同工",roleVolunteer:"義工（唯讀）",roleHint:"義工唯讀：唔可新增／刪除／匯出。角色只係本機防誤操作，唔係機構級權限系統。",setPin:"設定／更改 PIN（4–8 位數字，留空清除）",fontSize:"字體大小",fontS:"細",fontM:"中",fontL:"大",contrast:"高對比",reduceMotion:"減少動畫",backup:"備份還原",exportBackup:"匯出備份 JSON（剔除 Key 同 PIN）",importBackup:"匯入備份",demo:"載入示範資料（化名）",clearAll:"清除全部本機資料",readAloud:"朗讀總覽",updateAvail:"有新版本",updateLater:"稍後再講",updateSkip:"跳過呢個版本",advancedOnly:"呢部分喺進階模式顯示。撳上面「進階模式」就睇到。",confirmDel:"確定刪除？呢個動作唔可以還原。",saved:"已儲存",pinWrong:"PIN 唔啱，請再試。",needAlias:"請填化名／代號。",volunteerReadonly:"義工角色唯讀，唔可以更改資料。",freeFirst:"免費／本地優先",paidOptional:"付費（可選，收費自付）",quotaNote:"額度用完會降級本機分析，唔會彈付費升級。",selectCase:"選擇個案",caseLabel:"個案",nameCandidates:"名稱建議",checkUpdate:"檢查更新",noUpdate:"已係最新版本（或離線，靜默處理）。"},
+"zh-Hans":{appName:"伴行个案通 CaseCompass HK",tagline:"陪着走，不漏跟进 · 个案资料只存这部装置",skip:"跳到主要内容",lock:"上锁",unlock:"解锁",locked:"已上锁",lockedHint:"请输入 PIN 解锁。资料只存本机，不会上传。",privacyFoot:"私隐：个案资料只存装置 localStorage，零上传、零追踪、永不卖广告。请用化名，不要输入身份证号码等敏感资料。",general:"一般模式",advanced:"进阶模式",dashboard:"今日总览",cases:"个案",visits:"探访排程",todos:"跟进待办",funding:"资助申请",referrals:"转介",reports:"报表",ai:"AI 分析",settings:"设定",welcome:"今日要跟进什么？",welcomeHint:"先看逾期和即将到期，再逐个处理。",activeCases:"跟进中个案",overdueTodos:"逾期待办",visitsWeek:"未来 7 日探访",fundingDue:"7 日内资助期限",highRisk:"高需要个案",waitingReferral:"等候转介",addCase:"新增个案（化名）",alias:"化名／代号",aliasHint:"例如：阿珍（化名）、C-001。不要填真名或身份证号码。",category:"服务类别",district:"地区",risk:"需要程度",status:"状态",worker:"负责同工",opened:"开案日期",needs:"主要需要（逗号分隔）",notes:"备注",save:"储存",cancel:"取消",edit:"编辑",del:"删除",search:"搜寻化名／代号／需要",all:"全部",active:"跟进中",waiting:"等候中",closed:"已结案",low:"低",medium:"中",high:"高",elderly:"长者",family:"家庭",youth:"青少年",rehab:"复康／SEN",mental:"精神健康",housing:"住屋",other:"其他",noData:"暂时未有纪录。",addVisit:"新增探访",date:"日期",time:"时间",type:"类型",place:"地点",visitTypeHome:"家访",visitTypeCentre:"中心面谈",visitTypePhone:"电话跟进",visitTypeHospital:"医院／院舍",scheduled:"已排程",done:"已完成",missed:"未出席",markDone:"标记完成",addTodo:"新增待办",title:"事项",due:"到期日",priority:"优先次序",overdue:"逾期",today:"今日到期",addFunding:"新增资助申请",program:"资助计划",amount:"金额（HK$）",stage:"阶段",deadline:"期限",draft:"草拟",submitted:"已递交",review:"审批中",approved:"已批核",rejected:"不获批",paid:"已发放",addReferral:"新增转介",toOrg:"转介机构／服务",reason:"转介原因",sent:"已送出",accepted:"已接纳",declined:"未能接纳",completed:"已完成",reportsTitle:"报表生成",reportsHint:"报表只在本机生成。汇出前请确认已用化名。",exportCases:"汇出个案 CSV",exportVisits:"汇出探访 CSV",exportFunding:"汇出资助 CSV",printReport:"列印报表",byCategory:"按类别",byStatus:"按状态",byDistrict:"按地区",count:"数量",aiTitle:"AI 分析（可选）",aiHint:"无 Key 都可用本机规则分析。最多 5 个自带 Agent，本地／免费优先，Key 只存装置、汇出剔除。",localAnalysis:"本机规则分析",runLocal:"执行本机分析",agentSlots:"自带 AI Agent（最多 5 个）",provider:"供应商／类型",endpoint:"Endpoint（OpenAI 相容）",model:"模型",apiKey:"API Key（只存装置）",anonPreview:"送出前匿名预览（只有总数，没有化名没有备注）",confirmSend:"我确认只送出上面匿名总数，费用自付",sendAI:"送去所选 Agent 分析",aiResult:"分析结果",settingsTitle:"设定与私隐",role:"角色",roleAdmin:"管理员",roleSupervisor:"督导",roleWorker:"前线同工",roleVolunteer:"义工（唯读）",roleHint:"义工唯读：不可新增／删除／汇出。角色只是本机防误操作，不是机构级权限系统。",setPin:"设定／更改 PIN（4–8 位数字，留空清除）",fontSize:"字体大小",fontS:"细",fontM:"中",fontL:"大",contrast:"高对比",reduceMotion:"减少动画",backup:"备份还原",exportBackup:"汇出备份 JSON（剔除 Key 和 PIN）",importBackup:"汇入备份",demo:"载入示范资料（化名）",clearAll:"清除全部本机资料",readAloud:"朗读总览",updateAvail:"有新版本",updateLater:"稍后再讲",updateSkip:"跳过这个版本",advancedOnly:"这部分在进阶模式显示。按上面「进阶模式」就看到。",confirmDel:"确定删除？这个动作不可以还原。",saved:"已储存",pinWrong:"PIN 不对，请再试。",needAlias:"请填化名／代号。",volunteerReadonly:"义工角色唯读，不可以更改资料。",freeFirst:"免费／本地优先",paidOptional:"付费（可选，收费自付）",quotaNote:"额度用完会降级本机分析，不会弹付费升级。",selectCase:"选择个案",caseLabel:"个案",nameCandidates:"名称建议",checkUpdate:"检查更新",noUpdate:"已是最新版本（或离线，静默处理）。"},
+"en":{appName:"CaseCompass HK",tagline:"Walk alongside, never miss a follow-up · Data stays on this device",skip:"Skip to main content",lock:"Lock",unlock:"Unlock",locked:"Locked",lockedHint:"Enter PIN to unlock. Data stays on this device only.",privacyFoot:"Privacy: case data stays in device localStorage. No upload, no tracking, never any ads. Use pseudonyms; do not enter ID numbers.",general:"Simple mode",advanced:"Advanced mode",dashboard:"Today",cases:"Cases",visits:"Visits",todos:"Follow-ups",funding:"Funding",referrals:"Referrals",reports:"Reports",ai:"AI analysis",settings:"Settings",welcome:"What needs follow-up today?",welcomeHint:"Start with overdue and due-soon items.",activeCases:"Active cases",overdueTodos:"Overdue follow-ups",visitsWeek:"Visits in next 7 days",fundingDue:"Funding due in 7 days",highRisk:"High-need cases",waitingReferral:"Waiting referrals",addCase:"Add case (pseudonym)",alias:"Pseudonym / code",aliasHint:"e.g. Ah-Chan (pseudonym), C-001. No real names or ID numbers.",category:"Service category",district:"District",risk:"Need level",status:"Status",worker:"Worker",opened:"Opened date",needs:"Main needs (comma separated)",notes:"Notes",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",search:"Search pseudonym / code / needs",all:"All",active:"Active",waiting:"Waiting",closed:"Closed",low:"Low",medium:"Medium",high:"High",elderly:"Elderly",family:"Family",youth:"Youth",rehab:"Rehab / SEN",mental:"Mental health",housing:"Housing",other:"Other",noData:"No records yet.",addVisit:"Add visit",date:"Date",time:"Time",type:"Type",place:"Place",visitTypeHome:"Home visit",visitTypeCentre:"Centre meeting",visitTypePhone:"Phone follow-up",visitTypeHospital:"Hospital / care home",scheduled:"Scheduled",done:"Done",missed:"Missed",markDone:"Mark done",addTodo:"Add follow-up",title:"Task",due:"Due date",priority:"Priority",overdue:"Overdue",today:"Due today",addFunding:"Add funding application",program:"Funding programme",amount:"Amount (HK$)",stage:"Stage",deadline:"Deadline",draft:"Draft",submitted:"Submitted",review:"Under review",approved:"Approved",rejected:"Rejected",paid:"Paid",addReferral:"Add referral",toOrg:"Referred to",reason:"Reason",sent:"Sent",accepted:"Accepted",declined:"Declined",completed:"Completed",reportsTitle:"Reports",reportsHint:"Reports are generated on this device only. Check pseudonyms before exporting.",exportCases:"Export cases CSV",exportVisits:"Export visits CSV",exportFunding:"Export funding CSV",printReport:"Print report",byCategory:"By category",byStatus:"By status",byDistrict:"By district",count:"Count",aiTitle:"AI analysis (optional)",aiHint:"Local rule analysis works without a key. Up to 5 bring-your-own agents, local/free first. Keys stay on device and are excluded from exports.",localAnalysis:"Local rule analysis",runLocal:"Run local analysis",agentSlots:"Your AI agents (max 5)",provider:"Provider / type",endpoint:"Endpoint (OpenAI-compatible)",model:"Model",apiKey:"API key (device only)",anonPreview:"Anonymous preview before sending (totals only, no names or notes)",confirmSend:"I confirm only the anonymous totals above will be sent, at my own cost",sendAI:"Send to selected agent",aiResult:"Result",settingsTitle:"Settings & privacy",role:"Role",roleAdmin:"Admin",roleSupervisor:"Supervisor",roleWorker:"Frontline worker",roleVolunteer:"Volunteer (read-only)",roleHint:"Volunteers are read-only. Roles prevent accidental edits on this device; they are not an organisation access system.",setPin:"Set / change PIN (4–8 digits, blank clears)",fontSize:"Font size",fontS:"Small",fontM:"Medium",fontL:"Large",contrast:"High contrast",reduceMotion:"Reduce motion",backup:"Backup & restore",exportBackup:"Export backup JSON (keys & PIN excluded)",importBackup:"Import backup",demo:"Load demo data (pseudonyms)",clearAll:"Clear all local data",readAloud:"Read summary aloud",updateAvail:"New version available",updateLater:"Remind me later",updateSkip:"Skip this version",advancedOnly:"Shown in Advanced mode. Tap Advanced mode above.",confirmDel:"Delete? This cannot be undone.",saved:"Saved",pinWrong:"Wrong PIN, try again.",needAlias:"Please enter a pseudonym / code.",volunteerReadonly:"Volunteer role is read-only.",freeFirst:"Free / local first",paidOptional:"Paid (optional, your cost)",quotaNote:"When quota runs out it falls back to local analysis; no paid upgrade prompt.",selectCase:"Select case",caseLabel:"Case",nameCandidates:"Name suggestions",checkUpdate:"Check for updates",noUpdate:"Up to date (or offline, handled silently)."}
+};
+const CATS=["elderly","family","youth","rehab","mental","housing","other"];
+const AGENT_PRESETS=[
+{id:"ollama",label:"Ollama（本地，完全唔上傳）",endpoint:"http://localhost:11434/v1",free:true,local:true},
+{id:"lmstudio",label:"LM Studio（本地）",endpoint:"http://localhost:1234/v1",free:true,local:true},
+{id:"jan",label:"Jan（本地）",endpoint:"http://localhost:1337/v1",free:true,local:true},
+{id:"gpt4all",label:"GPT4All（本地）",endpoint:"http://localhost:4891/v1",free:true,local:true},
+{id:"llamacpp",label:"llama.cpp（本地）",endpoint:"http://localhost:8080/v1",free:true,local:true},
+{id:"groq",label:"Groq（免費額度，唔綁卡優先）",endpoint:"https://api.groq.com/openai/v1",free:true},
+{id:"openrouter",label:"OpenRouter（免費模型）",endpoint:"https://openrouter.ai/api/v1",free:true},
+{id:"cloudflare",label:"Cloudflare Workers AI（免費額度）",endpoint:"",free:true},
+{id:"paid",label:"其他付費（可選，收費自付）",endpoint:"",free:false}];
+/* ---- pure core (Node-testable) ---- */
+function uid(){return "id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function csvEscape(v){const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function toCSV(rows){return rows.map(r=>r.map(csvEscape).join(",")).join("\n")}
+function todayStr(d){d=d||new Date();return d.toISOString().slice(0,10)}
+function daysBetween(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000)}
+function filterCases(cases,q){q=q||{};const text=(q.text||"").toLowerCase();return cases.filter(c=>{
+ if(text&&!((c.alias+" "+c.needs+" "+c.district+" "+c.worker).toLowerCase().includes(text)))return false;
+ if(q.status&&c.status!==q.status)return false; if(q.risk&&c.risk!==q.risk)return false;
+ if(q.category&&c.category!==q.category)return false; if(q.district&&c.district!==q.district)return false; return true})}
+function stats(state,today){today=today||todayStr();const in7=d=>{const n=daysBetween(today,d);return n>=0&&n<=7};
+ return{activeCases:state.cases.filter(c=>c.status==="active").length,
+ overdueTodos:state.todos.filter(x=>!x.done&&x.due<today).length,
+ visitsWeek:state.visits.filter(v=>v.status==="scheduled"&&in7(v.date)).length,
+ fundingDue:state.fundings.filter(f=>!["approved","rejected","paid"].includes(f.stage)&&in7(f.deadline)).length,
+ highRisk:state.cases.filter(c=>c.status==="active"&&c.risk==="high").length,
+ waitingReferral:state.referrals.filter(r=>r.status==="sent"||r.status==="waiting").length}}
+function localAnalysis(state,today){today=today||todayStr();const out=[];const s=stats(state,today);
+ if(s.overdueTodos)out.push({level:"high",code:"overdueTodos",count:s.overdueTodos});
+ if(s.fundingDue)out.push({level:"medium",code:"fundingDue",count:s.fundingDue});
+ state.cases.filter(c=>c.status==="active"&&c.risk==="high").forEach(c=>{
+  const last=state.visits.filter(v=>v.caseId===c.id&&v.status==="done").map(v=>v.date).sort().pop();
+  if(!last||daysBetween(last,today)>14)out.push({level:"high",code:"highRiskNoVisit",caseId:c.id,alias:c.alias})});
+ state.referrals.filter(r=>r.status==="sent"&&daysBetween(r.date,today)>14).forEach(r=>out.push({level:"medium",code:"referralWaitingLong",referralId:r.id}));
+ if(!out.length)out.push({level:"low",code:"allClear",count:0}); return out}
+function anonAggregate(state,today){const s=stats(state,today);const byCat={};state.cases.forEach(c=>byCat[c.category]=(byCat[c.category]||0)+1);
+ return{totalCases:state.cases.length,...s,byCategory:byCat,totalVisits:state.visits.length,totalTodos:state.todos.length,totalFundings:state.fundings.length,totalReferrals:state.referrals.length}}
+function compareVersion(a,b){const pa=String(a).split(".").map(Number),pb=String(b).split(".").map(Number);
+ for(let i=0;i<3;i++){if((pa[i]||0)>(pb[i]||0))return 1;if((pa[i]||0)<(pb[i]||0))return -1}return 0}
+function hashPin(pin){let h=5381;const s="casecompass:"+pin;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h.toString(36)}
+function stripSecrets(obj){const c=JSON.parse(JSON.stringify(obj));if(c.settings){delete c.settings.pinHash}delete c.agents;
+ const walk=o=>{if(o&&typeof o==="object")Object.keys(o).forEach(k=>{if(/apiKey|pinHash|password|secret/i.test(k))delete o[k];else walk(o[k])})};walk(c);return c}
+function validateCase(c){return !!(c&&String(c.alias||"").trim())}
+function canEdit(role){return role!=="volunteer"}
+const Core={uid,esc,csvEscape,toCSV,filterCases,stats,localAnalysis,anonAggregate,compareVersion,hashPin,stripSecrets,validateCase,canEdit,daysBetween,APP_VERSION,I18N,CATS,AGENT_PRESETS};
+if(typeof module!=="undefined"&&module.exports)module.exports=Core;
+if(typeof window!=="undefined")window.CaseCore=Core;
+/* ---- browser app ---- */
+if(typeof document!=="undefined"){
+const LS="casecompass_v1",LSA="casecompass_agents_v1";
+let state=load();let agents=loadAgents();let view="dashboard";let locked=!!state.settings.pinHash;let editId=null;let aiText="";
+function defaults(){return{cases:[],visits:[],todos:[],fundings:[],referrals:[],settings:{lang:"zh-Hant",mode:"general",font:"m",contrast:false,reduceMotion:false,role:"worker",pinHash:"",skipVersion:"",snoozeUntil:0}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.cases)return Object.assign(defaults(),s,{settings:Object.assign(defaults().settings,s.settings||{})})}catch(e){}return defaults()}
+function loadAgents(){try{const a=JSON.parse(localStorage.getItem(LSA));if(Array.isArray(a))return a.slice(0,5)}catch(e){}return[]}
+function save(){localStorage.setItem(LS,JSON.stringify(state))}
+function saveAgents(){localStorage.setItem(LSA,JSON.stringify(agents.slice(0,5)))}
+const $=s=>document.querySelector(s);
+function t(k){return (I18N[state.settings.lang]||I18N["zh-Hant"])[k]||I18N["zh-Hant"][k]||k}
+function caseName(id){const c=state.cases.find(x=>x.id===id);return c?c.alias:"—"}
+function guard(){if(!canEdit(state.settings.role)){alert(t("volunteerReadonly"));return false}return true}
+function applySettings(){document.documentElement.lang=state.settings.lang;
+ document.body.className=[state.settings.mode==="general"?"general":"",state.settings.font==="s"?"font-s":state.settings.font==="l"?"font-l":"",state.settings.contrast?"contrast":"",state.settings.reduceMotion?"reduce-motion":""].join(" ");
+ $("#langSel").value=state.settings.lang;$("#modeBtn").textContent=state.settings.mode==="general"?t("advanced"):t("general");
+ document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ $("#lockBtn").classList.toggle("hidden",!state.settings.pinHash);
+ $("#lockScreen").classList.toggle("hidden",!locked);$("#app").classList.toggle("hidden",locked);
+ renderNav();if(!locked)render()}
+function renderNav(){const items=[["dashboard","dashboard"],["cases","cases"],["visits","visits"],["todos","todos"]];
+ if(state.settings.mode==="advanced")items.push(["funding","funding"],["referrals","referrals"],["reports","reports"],["ai","ai"]);
+ items.push(["settings","settings"]);
+ $("#navRow").innerHTML=items.map(([v,k],i)=>`<button type="button" data-view="${v}" aria-current="${view===v?"page":"false"}" title="Alt+${i+1}">${t(k)}</button>`).join("");
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;editId=null;applySettings()})}
+function statCard(label,val){return `<div class="card"><div class="stat">${val}</div><div>${label}</div></div>`}
+function caseOptions(sel){return state.cases.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(c.alias)}</option>`).join("")}
+function render(){const app=$("#app");const adv=state.settings.mode==="advanced";
+ if(view==="dashboard"){const s=stats(state);const alerts=localAnalysis(state);
+  app.innerHTML=`<section class="card"><h2>${t("welcome")}</h2><p class="hint">${t("welcomeHint")}</p>
+  <div class="actions"><button type="button" id="goCases">${t("cases")}</button><button type="button" class="secondary" id="goTodos">${t("todos")}</button>
+  <button type="button" class="secondary" id="readBtn">${t("readAloud")}</button></div></section>
+  <div class="grid">${statCard(t("activeCases"),s.activeCases)}${statCard(t("overdueTodos"),s.overdueTodos)}${statCard(t("visitsWeek"),s.visitsWeek)}${statCard(t("fundingDue"),s.fundingDue)}${statCard(t("highRisk"),s.highRisk)}${statCard(t("waitingReferral"),s.waitingReferral)}</div>
+  <section class="card"><h2>${t("localAnalysis")}</h2>${alerts.map(a=>`<p><span class="badge ${a.level}">${t(a.level)}</span> ${esc(alertText(a))}</p>`).join("")}</section>`;
+  $("#goCases").onclick=()=>{view="cases";applySettings()};$("#goTodos").onclick=()=>{view="todos";applySettings()};
+  $("#readBtn").onclick=()=>{try{const u=new SpeechSynthesisUtterance(`${t("activeCases")} ${s.activeCases}. ${t("overdueTodos")} ${s.overdueTodos}. ${t("visitsWeek")} ${s.visitsWeek}.`);u.lang=state.settings.lang==="en"?"en-US":state.settings.lang==="zh-Hans"?"zh-CN":"zh-HK";speechSynthesis.speak(u)}catch(e){}};return}
+ if(view==="cases")return renderCases(app);
+ if(view==="visits")return renderList(app,"visits");
+ if(view==="todos")return renderList(app,"todos");
+ if(!adv&&["funding","referrals","reports","ai"].includes(view)){app.innerHTML=`<section class="card"><p>${t("advancedOnly")}</p></section>`;return}
+ if(view==="funding")return renderList(app,"fundings");
+ if(view==="referrals")return renderList(app,"referrals");
+ if(view==="reports")return renderReports(app);
+ if(view==="ai")return renderAI(app);
+ if(view==="settings")return renderSettings(app)}
+function alertText(a){const map={overdueTodos:`${t("overdueTodos")}: ${a.count}`,fundingDue:`${t("fundingDue")}: ${a.count}`,highRiskNoVisit:`${t("highRisk")} · ${a.alias||""} · >14d`,referralWaitingLong:`${t("waitingReferral")} >14d`,allClear:t("noData")};return map[a.code]||a.code}
+function renderCases(app){const q={text:sessionStorage.getItem("q")||"",status:sessionStorage.getItem("qs")||"",risk:sessionStorage.getItem("qr")||"",category:sessionStorage.getItem("qc")||""};
+ const list=filterCases(state.cases,q);const e=state.cases.find(c=>c.id===editId)||{};
+ app.innerHTML=`<section class="card"><h2>${t("addCase")}</h2><form id="caseForm"><div class="grid2">
+ <div><label for="f-alias">${t("alias")}</label><input id="f-alias" required value="${esc(e.alias||"")}"><p class="hint">${t("aliasHint")}</p></div>
+ <div><label>${t("category")}</label><select id="f-cat">${CATS.map(c=>`<option value="${c}" ${e.category===c?"selected":""}>${t(c)}</option>`).join("")}</select></div>
+ <div><label>${t("district")}</label><input id="f-district" value="${esc(e.district||"")}"></div>
+ <div><label>${t("risk")}</label><select id="f-risk">${["low","medium","high"].map(r=>`<option value="${r}" ${e.risk===r?"selected":""}>${t(r)}</option>`).join("")}</select></div>
+ <div><label>${t("status")}</label><select id="f-status">${["active","waiting","closed"].map(r=>`<option value="${r}" ${e.status===r?"selected":""}>${t(r)}</option>`).join("")}</select></div>
+ <div><label>${t("worker")}</label><input id="f-worker" value="${esc(e.worker||"")}"></div>
+ <div><label>${t("opened")}</label><input id="f-opened" type="date" value="${esc(e.opened||todayStr())}"></div>
+ <div><label>${t("needs")}</label><input id="f-needs" value="${esc(e.needs||"")}"></div>
+ <div class="full"><label>${t("notes")}</label><textarea id="f-notes" rows="3">${esc(e.notes||"")}</textarea></div></div>
+ <div class="actions"><button type="submit">${t("save")}</button>${editId?`<button type="button" class="secondary" id="cancelEdit">${t("cancel")}</button>`:""}</div></form></section>
+ <section class="card"><h2>${t("cases")} (${list.length}/${state.cases.length})</h2><div class="grid2">
+ <div><label>${t("search")}</label><input id="q" value="${esc(q.text)}"></div>
+ <div><label>${t("status")}</label><select id="qs"><option value="">${t("all")}</option>${["active","waiting","closed"].map(r=>`<option ${q.status===r?"selected":""} value="${r}">${t(r)}</option>`).join("")}</select></div>
+ <div><label>${t("risk")}</label><select id="qr"><option value="">${t("all")}</option>${["low","medium","high"].map(r=>`<option ${q.risk===r?"selected":""} value="${r}">${t(r)}</option>`).join("")}</select></div>
+ <div><label>${t("category")}</label><select id="qc"><option value="">${t("all")}</option>${CATS.map(c=>`<option ${q.category===c?"selected":""} value="${c}">${t(c)}</option>`).join("")}</select></div></div>
+ <div style="height:16px"></div>${list.length?list.map(c=>`<article class="item"><h3>${esc(c.alias)} <span class="badge ${c.risk}">${t(c.risk)}</span> <span class="badge">${t(c.status)}</span></h3>
+ <p>${t(c.category)} · ${esc(c.district)} · ${t("worker")}: ${esc(c.worker)} · ${esc(c.opened)}</p><p>${esc(c.needs)}</p><p class="hint">${esc(c.notes)}</p>
+ <div class="actions"><button class="small secondary" data-edit="${c.id}">${t("edit")}</button><button class="small danger" data-del="${c.id}">${t("del")}</button></div></article>`).join(""):`<p>${t("noData")}</p>`}</section>`;
+ const bind=(id,key)=>{$(id).oninput=ev=>{sessionStorage.setItem(key,ev.target.value);render()}};
+ bind("#q","q");bind("#qs","qs");bind("#qr","qr");bind("#qc","qc");
+ $("#caseForm").onsubmit=ev=>{ev.preventDefault();if(!guard())return;const alias=$("#f-alias").value.trim();if(!alias){alert(t("needAlias"));return}
+  const rec={id:editId||uid(),alias,category:$("#f-cat").value,district:$("#f-district").value.trim(),risk:$("#f-risk").value,status:$("#f-status").value,worker:$("#f-worker").value.trim(),opened:$("#f-opened").value,needs:$("#f-needs").value.trim(),notes:$("#f-notes").value.trim()};
+  if(editId)state.cases=state.cases.map(c=>c.id===editId?rec:c);else state.cases.push(rec);editId=null;save();render()};
+ const ce=$("#cancelEdit");if(ce)ce.onclick=()=>{editId=null;render()};
+ app.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editId=b.dataset.edit;render();window.scrollTo(0,0)});
+ app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!guard())return;if(confirm(t("confirmDel"))){state.cases=state.cases.filter(c=>c.id!==b.dataset.del);save();render()}})}
+function renderList(app,kind){const conf={
+ visits:{title:t("addVisit"),fields:`<div><label>${t("caseLabel")}</label><select id="f-case">${caseOptions()}</select></div><div><label>${t("date")}</label><input id="f-date" type="date" value="${todayStr()}"></div><div><label>${t("time")}</label><input id="f-time" type="time" value="10:00"></div><div><label>${t("type")}</label><select id="f-type">${["visitTypeHome","visitTypeCentre","visitTypePhone","visitTypeHospital"].map(x=>`<option value="${x}">${t(x)}</option>`).join("")}</select></div><div><label>${t("place")}</label><input id="f-place"></div><div><label>${t("status")}</label><select id="f-status">${["scheduled","done","missed"].map(x=>`<option value="${x}">${t(x)}</option>`).join("")}</select></div>`,
+  make:()=>({id:uid(),caseId:$("#f-case").value,date:$("#f-date").value,time:$("#f-time").value,type:$("#f-type").value,place:$("#f-place").value,status:$("#f-status").value}),
+  line:v=>`${esc(caseName(v.caseId))} · ${v.date} ${v.time} · ${t(v.type)} · ${esc(v.place)} · ${t(v.status)}`},
+ todos:{title:t("addTodo"),fields:`<div><label>${t("caseLabel")}</label><select id="f-case">${caseOptions()}</select></div><div><label>${t("title")}</label><input id="f-title" required></div><div><label>${t("due")}</label><input id="f-due" type="date" value="${todayStr()}"></div><div><label>${t("priority")}</label><select id="f-pri">${["low","medium","high"].map(x=>`<option value="${x}">${t(x)}</option>`).join("")}</select></div>`,
+  make:()=>({id:uid(),caseId:$("#f-case").value,title:$("#f-title").value.trim(),due:$("#f-due").value,priority:$("#f-pri").value,done:false}),
+  line:v=>`${esc(caseName(v.caseId))} · ${esc(v.title)} · ${v.due} ${!v.done&&v.due<todayStr()?`<span class="overdue">${t("overdue")}</span>`:!v.done&&v.due===todayStr()?`<span class="soon">${t("today")}</span>`:""} · ${t(v.priority)} · ${v.done?t("done"):""}`},
+ fundings:{title:t("addFunding"),fields:`<div><label>${t("caseLabel")}</label><select id="f-case">${caseOptions()}</select></div><div><label>${t("program")}</label><input id="f-prog" required></div><div><label>${t("amount")}</label><input id="f-amt" type="number" min="0" step="1"></div><div><label>${t("stage")}</label><select id="f-stage">${["draft","submitted","review","approved","rejected","paid"].map(x=>`<option value="${x}">${t(x)}</option>`).join("")}</select></div><div><label>${t("deadline")}</label><input id="f-deadline" type="date" value="${todayStr()}"></div>`,
+  make:()=>({id:uid(),caseId:$("#f-case").value,program:$("#f-prog").value.trim(),amount:Number($("#f-amt").value||0),stage:$("#f-stage").value,deadline:$("#f-deadline").value}),
+  line:v=>`${esc(caseName(v.caseId))} · ${esc(v.program)} · HK$${v.amount} · ${t(v.stage)} · ${v.deadline}`},
+ referrals:{title:t("addReferral"),fields:`<div><label>${t("caseLabel")}</label><select id="f-case">${caseOptions()}</select></div><div><label>${t("toOrg")}</label><input id="f-org" required></div><div><label>${t("reason")}</label><input id="f-reason"></div><div><label>${t("date")}</label><input id="f-date" type="date" value="${todayStr()}"></div><div><label>${t("status")}</label><select id="f-status">${["sent","accepted","waiting","declined","completed"].map(x=>`<option value="${x}">${t(x)}</option>`).join("")}</select></div>`,
+  make:()=>({id:uid(),caseId:$("#f-case").value,toOrg:$("#f-org").value.trim(),reason:$("#f-reason").value,date:$("#f-date").value,status:$("#f-status").value}),
+  line:v=>`${esc(caseName(v.caseId))} · ${esc(v.toOrg)} · ${esc(v.reason)} · ${v.date} · ${t(v.status)}`}}[kind];
+ const items=[...state[kind]].sort((a,b)=>String(a.date||a.due||a.deadline).localeCompare(String(b.date||b.due||b.deadline)));
+ app.innerHTML=`<section class="card"><h2>${conf.title}</h2>${state.cases.length?`<form id="addForm"><div class="grid2">${conf.fields}</div><div class="actions"><button type="submit">${t("save")}</button></div></form>`:`<p>${t("noData")}</p>`}</section>
+ <section class="card"><h2>${conf.title} (${items.length})</h2>${items.length?items.map(v=>`<article class="item"><p>${conf.line(v)}</p><div class="actions">
+ ${kind==="todos"&&!v.done?`<button class="small" data-done="${v.id}">${t("markDone")}</button>`:""}
+ ${kind==="visits"&&v.status==="scheduled"?`<button class="small" data-done="${v.id}">${t("markDone")}</button>`:""}
+ <button class="small danger" data-del="${v.id}">${t("del")}</button></div></article>`).join(""):`<p>${t("noData")}</p>`}</section>`;
+ const f=$("#addForm");if(f)f.onsubmit=ev=>{ev.preventDefault();if(!guard())return;state[kind].push(conf.make());save();render()};
+ app.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{if(!guard())return;const it=state[kind].find(x=>x.id===b.dataset.done);if(kind==="todos")it.done=true;else it.status="done";save();render()});
+ app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!guard())return;if(confirm(t("confirmDel"))){state[kind]=state[kind].filter(x=>x.id!==b.dataset.del);save();render()}})}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function groupCount(key,translate){const m={};state.cases.forEach(c=>{const k=c[key]||"—";m[k]=(m[k]||0)+1});
+ return `<table><tr><th>${key}</th><th>${t("count")}</th></tr>${Object.entries(m).map(([k,v])=>`<tr><td>${esc(translate?t(k):k)}</td><td>${v}</td></tr>`).join("")}</table>`}
+function renderReports(app){const s=stats(state);
+ app.innerHTML=`<section class="card"><h2>${t("reportsTitle")}</h2><p class="hint">${t("reportsHint")}</p>
+ <div class="grid">${statCard(t("activeCases"),s.activeCases)}${statCard(t("overdueTodos"),s.overdueTodos)}${statCard(t("visitsWeek"),s.visitsWeek)}${statCard(t("fundingDue"),s.fundingDue)}</div>
+ <div class="actions no-print"><button id="csvCases">${t("exportCases")}</button><button id="csvVisits" class="secondary">${t("exportVisits")}</button><button id="csvFunding" class="secondary">${t("exportFunding")}</button><button id="printBtn" class="secondary">${t("printReport")}</button></div></section>
+ <div class="grid2"><section class="card"><h3>${t("byCategory")}</h3>${groupCount("category",true)}</section>
+ <section class="card"><h3>${t("byStatus")}</h3>${groupCount("status",true)}</section>
+ <section class="card"><h3>${t("byDistrict")}</h3>${groupCount("district",false)}</section></div>`;
+ const need=()=>{if(!canEdit(state.settings.role)){alert(t("volunteerReadonly"));return false}return true};
+ $("#csvCases").onclick=()=>{if(need())download("cases.csv","\ufeff"+toCSV([["alias","category","district","risk","status","worker","opened","needs"],...state.cases.map(c=>[c.alias,c.category,c.district,c.risk,c.status,c.worker,c.opened,c.needs])]),"text/csv")};
+ $("#csvVisits").onclick=()=>{if(need())download("visits.csv","\ufeff"+toCSV([["case","date","time","type","place","status"],...state.visits.map(v=>[caseName(v.caseId),v.date,v.time,v.type,v.place,v.status])]),"text/csv")};
+ $("#csvFunding").onclick=()=>{if(need())download("funding.csv","\ufeff"+toCSV([["case","program","amount","stage","deadline"],...state.fundings.map(f=>[caseName(f.caseId),f.program,f.amount,f.stage,f.deadline])]),"text/csv")};
+ $("#printBtn").onclick=()=>window.print()}
+function renderAI(app){while(agents.length<5)agents.push({preset:"ollama",endpoint:AGENT_PRESETS[0].endpoint,model:"",apiKey:""});
+ const anon=anonAggregate(state);
+ app.innerHTML=`<section class="card"><h2>${t("aiTitle")}</h2><p class="hint">${t("aiHint")} ${t("quotaNote")}</p>
+ <h3>${t("localAnalysis")}</h3><div class="actions"><button id="runLocal">${t("runLocal")}</button></div>
+ <div id="localOut">${localAnalysis(state).map(a=>`<p><span class="badge ${a.level}">${t(a.level)}</span> ${esc(alertText(a))}</p>`).join("")}</div></section>
+ <section class="card"><h3>${t("agentSlots")}</h3><p class="hint">${t("freeFirst")}: Ollama / LM Studio / Jan / GPT4All / llama.cpp → Groq / OpenRouter / Cloudflare。${t("paidOptional")}</p>
+ ${agents.map((a,i)=>`<div class="item"><strong>Agent ${i+1}</strong><div class="grid2">
+ <div><label>${t("provider")}</label><select data-agent="${i}" data-field="preset">${AGENT_PRESETS.map(p=>`<option value="${p.id}" ${a.preset===p.id?"selected":""}>${p.label}</option>`).join("")}</select></div>
+ <div><label>${t("endpoint")}</label><input data-agent="${i}" data-field="endpoint" value="${esc(a.endpoint)}"></div>
+ <div><label>${t("model")}</label><input data-agent="${i}" data-field="model" value="${esc(a.model)}"></div>
+ <div><label>${t("apiKey")}</label><input data-agent="${i}" data-field="apiKey" type="password" value="${esc(a.apiKey)}" autocomplete="off"></div></div></div>`).join("")}
+ <div class="actions"><button id="saveAgents" class="secondary">${t("save")}</button></div>
+ <h3>${t("anonPreview")}</h3><pre style="white-space:pre-wrap">${esc(JSON.stringify(anon,null,2))}</pre>
+ <label style="font-weight:400"><input type="checkbox" id="confirmSend" style="width:auto;min-height:auto"> ${t("confirmSend")}</label>
+ <div class="grid2"><div><label>Agent</label><select id="selAgent">${agents.map((a,i)=>`<option value="${i}">Agent ${i+1} · ${esc(a.preset)}</option>`).join("")}</select></div></div>
+ <div class="actions"><button id="sendAI">${t("sendAI")}</button></div>
+ <h3>${t("aiResult")}</h3><div id="aiOut" style="white-space:pre-wrap">${esc(aiText)}</div></section>`;
+ app.querySelectorAll("[data-agent]").forEach(el=>el.onchange=()=>{const a=agents[+el.dataset.agent];a[el.dataset.field]=el.value;
+  if(el.dataset.field==="preset"){const p=AGENT_PRESETS.find(x=>x.id===el.value);if(p)a.endpoint=p.endpoint}saveAgents();render()});
+ $("#saveAgents").onclick=()=>{saveAgents();alert(t("saved"))};
+ $("#runLocal").onclick=()=>render();
+ $("#sendAI").onclick=async()=>{if(!$("#confirmSend").checked){alert(t("confirmSend"));return}
+  const a=agents[+$("#selAgent").value];if(!a.endpoint||!a.model){aiText=t("localAnalysis")+": "+localAnalysis(state).map(alertText).join("; ");render();return}
+  aiText="…";render();
+  try{const r=await fetch(a.endpoint.replace(/\/$/,"")+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",...(a.apiKey?{Authorization:"Bearer "+a.apiKey}:{})},
+   body:JSON.stringify({model:a.model,messages:[{role:"user",content:"Analyse these anonymous NGO case totals and suggest priorities. No personal data included: "+JSON.stringify(anon)}]})});
+   if(!r.ok)throw new Error(r.status);const j=await r.json();aiText=j.choices?.[0]?.message?.content||JSON.stringify(j)}
+  catch(e){aiText=t("localAnalysis")+": "+localAnalysis(state).map(alertText).join("; ")}
+  render()}}
+function renderSettings(app){const s=state.settings;
+ app.innerHTML=`<section class="card"><h2>${t("settingsTitle")}</h2><div class="grid2">
+ <div><label>${t("role")}</label><select id="set-role">${[["admin","roleAdmin"],["supervisor","roleSupervisor"],["worker","roleWorker"],["volunteer","roleVolunteer"]].map(([v,k])=>`<option value="${v}" ${s.role===v?"selected":""}>${t(k)}</option>`).join("")}</select><p class="hint">${t("roleHint")}</p></div>
+ <div><label>${t("fontSize")}</label><select id="set-font">${[["s","fontS"],["m","fontM"],["l","fontL"]].map(([v,k])=>`<option value="${v}" ${s.font===v?"selected":""}>${t(k)}</option>`).join("")}</select></div>
+ <div><label style="font-weight:400"><input type="checkbox" id="set-contrast" style="width:auto;min-height:auto" ${s.contrast?"checked":""}> ${t("contrast")}</label></div>
+ <div><label style="font-weight:400"><input type="checkbox" id="set-motion" style="width:auto;min-height:auto" ${s.reduceMotion?"checked":""}> ${t("reduceMotion")}</label></div>
+ <div><label>${t("setPin")}</label><input id="set-pin" type="password" inputmode="numeric" placeholder="••••"></div>
+ </div><div class="actions"><button id="saveSettings">${t("save")}</button><button id="checkUpdate" class="secondary">${t("checkUpdate")}</button></div>
+ <p id="updateMsg" class="hint"></p></section>
+ <section class="card"><h3>${t("backup")}</h3><div class="actions">
+ <button id="exportBackup" class="secondary">${t("exportBackup")}</button>
+ <label class="hint">${t("importBackup")} <input type="file" id="importFile" accept="application/json"></label>
+ <button id="demoBtn" class="secondary">${t("demo")}</button>
+ <button id="clearBtn" class="danger">${t("clearAll")}</button></div></section>
+ <section class="card"><h3>${t("nameCandidates")}</h3><ol>
+ <li><strong>伴行個案通 CaseCompass HK</strong>（推薦）</li><li>守護跟進台 CareFollow Hub</li><li>社福同行簿 Community Case Companion</li></ol>
+ <p class="hint">正式採用前請查商標／域名／社交帳號。</p></section>`;
+ $("#saveSettings").onclick=()=>{s.role=$("#set-role").value;s.font=$("#set-font").value;s.contrast=$("#set-contrast").checked;s.reduceMotion=$("#set-motion").checked;
+  const pin=$("#set-pin").value.trim();if(pin){if(!/^\d{4,8}$/.test(pin)){alert("PIN 4–8");return}s.pinHash=hashPin(pin)}save();applySettings();alert(t("saved"))};
+ $("#checkUpdate").onclick=async()=>{const ok=await checkUpdate(true);$("#updateMsg").textContent=ok?"":t("noUpdate")};
+ $("#exportBackup").onclick=()=>{if(!guard())return;download("casecompass-backup.json",JSON.stringify(stripSecrets(state),null,2),"application/json")};
+ $("#importFile").onchange=async ev=>{if(!guard())return;try{const j=JSON.parse(await ev.target.files[0].text());
+  if(!Array.isArray(j.cases))throw 0;const keepPin=state.settings.pinHash;state=Object.assign(defaults(),stripSecrets(j));state.settings.pinHash=keepPin;save();applySettings();alert(t("saved"))}catch(e){alert("JSON ✗")}};
+ $("#demoBtn").onclick=()=>{if(!guard())return;seedDemo();save();view="dashboard";applySettings()};
+ $("#clearBtn").onclick=()=>{if(!guard())return;if(confirm(t("confirmDel"))){localStorage.removeItem(LS);localStorage.removeItem(LSA);state=defaults();agents=[];locked=false;save();applySettings()}}}
+function seedDemo(){const d=todayStr();const c1={id:uid(),alias:"阿珍（化名）C-001",category:"elderly",district:"深水埗",risk:"high",status:"active",worker:"陳姑娘",opened:d,needs:"送飯,覆診陪診",notes:"示範資料"};
+ const c2={id:uid(),alias:"小明一家（化名）C-002",category:"family",district:"屯門",risk:"medium",status:"active",worker:"李先生",opened:d,needs:"食物援助,功課輔導",notes:"示範資料"};
+ state.cases.push(c1,c2);
+ state.visits.push({id:uid(),caseId:c1.id,date:d,time:"10:00",type:"visitTypeHome",place:"屋企（示範）",status:"scheduled"});
+ state.todos.push({id:uid(),caseId:c2.id,title:"跟進食物援助申請表",due:d,priority:"high",done:false});
+ state.fundings.push({id:uid(),caseId:c2.id,program:"社區援助基金（示範）",amount:3000,stage:"submitted",deadline:d});
+ state.referrals.push({id:uid(),caseId:c1.id,toOrg:"長者地區中心（示範）",reason:"日間照顧",date:d,status:"sent"})}
+async function checkUpdate(manual){try{const r=await fetch("version.json",{cache:"no-store"});if(!r.ok)return false;const j=await r.json();
+ if(compareVersion(j.version,APP_VERSION)>0&&state.settings.skipVersion!==j.version&&(manual||Date.now()>state.settings.snoozeUntil)){
+  const b=$("#updateBanner");b.classList.remove("hidden");
+  b.innerHTML=`<strong>${t("updateAvail")} v${esc(j.version)}</strong> ${esc(j.notes||"")} <div class="actions"><button id="updLater" class="secondary">${t("updateLater")}</button><button id="updSkip" class="secondary">${t("updateSkip")}</button></div>`;
+  $("#updLater").onclick=()=>{state.settings.snoozeUntil=Date.now()+86400000;save();b.classList.add("hidden")};
+  $("#updSkip").onclick=()=>{state.settings.skipVersion=j.version;save();b.classList.add("hidden")};return true}
+ }catch(e){/* offline silent */}return false}
+$("#langSel").onchange=e=>{state.settings.lang=e.target.value;save();applySettings()};
+$("#modeBtn").onclick=()=>{state.settings.mode=state.settings.mode==="general"?"advanced":"general";save();applySettings()};
+$("#lockBtn").onclick=()=>{if(state.settings.pinHash){locked=true;applySettings()}};
+$("#unlockBtn").onclick=()=>{if(hashPin($("#pinInput").value)===state.settings.pinHash){locked=false;$("#pinErr").textContent="";applySettings()}else $("#pinErr").textContent=t("pinWrong")};
+document.addEventListener("keydown",e=>{if(e.altKey&&/^[1-9]$/.test(e.key)){const btns=[...document.querySelectorAll("[data-view]")];const b=btns[+e.key-1];if(b)b.click()}});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+applySettings();checkUpdate(false);
+}
+</script>
+</body>
+</html>
